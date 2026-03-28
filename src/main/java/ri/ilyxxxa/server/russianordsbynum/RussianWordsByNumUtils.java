@@ -4,8 +4,27 @@ import ri.ilyxxxa.server.russianordsbynum.interfaces.RussianWord;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.time.OffsetDateTime;
+import java.util.Map;
 
 public class RussianWordsByNumUtils {
+
+    private static final String DATE_TIME_FORMAT = "%d %s %d в %d:%d (МСК)";
+
+    private static final Map<Integer, String> MONTHES_NAMES_MAP = Map.ofEntries(
+            Map.entry(1, "января"),
+            Map.entry(2, "февраля"),
+            Map.entry(3, "марта"),
+            Map.entry(4, "апреля"),
+            Map.entry(5, "мая"),
+            Map.entry(6, "июня"),
+            Map.entry(7, "июля"),
+            Map.entry(8, "августа"),
+            Map.entry(9, "сентября"),
+            Map.entry(10, "октября"),
+            Map.entry(11, "ноября"),
+            Map.entry(12, "декабря")
+    );
 
     public RussianWordsByNumUtils() {
         throw new UnsupportedOperationException("RussianWordsByNumUtils is utility class");
@@ -20,6 +39,17 @@ public class RussianWordsByNumUtils {
         var strBuilder = new StringBuilder(num.setScale(2, RoundingMode.HALF_UP) + " ");
         var intNum = num.intValue();
         return processWord(strBuilder, word, intNum);
+    }
+
+    public static String getDateTimeRussianStr(OffsetDateTime dateTime) {
+        var day = dateTime.getDayOfMonth();
+        var month = MONTHES_NAMES_MAP.getOrDefault(dateTime.getMonthValue(), "неизвестного месяца");
+        var year = dateTime.getYear();
+
+        var hours = dateTime.getHour();
+        var minutes = dateTime.getMinute();
+
+        return String.format(DATE_TIME_FORMAT, day, month, year, hours, minutes);
     }
 
     private static String processWord(StringBuilder builder, RussianWord word, int num) {
