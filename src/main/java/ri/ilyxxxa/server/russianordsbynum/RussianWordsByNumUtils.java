@@ -9,7 +9,7 @@ import java.util.Map;
 
 public class RussianWordsByNumUtils {
 
-    private static final String DATE_TIME_FORMAT = "%d %s %d в %d:%d (МСК)";
+    private static final String DATE_TIME_FORMAT = "%d %s %d в %02d:%02d (МСК)";
 
     private static final Map<Integer, String> MONTHES_NAMES_MAP = Map.ofEntries(
             Map.entry(1, "января"),
